@@ -1,6 +1,6 @@
 # InsightRover: web research pipeline with embeddings and GPT summaries
 
-Type a research question and InsightRover searches Google, reads the top results, adds the pages most similar to your question (sentence embeddings) to the prompt, and asks GPT-4o-mini for an executive summary: key insights, trends and recommended next steps. Every fetched page and summary is logged to SQLite.
+Type a research question and InsightRover searches Google, reads the top results, adds the pages most similar to your question (sentence embeddings) to the prompt, and asks GPT-4o-mini for an executive summary: key insights, trends and recommended next steps. Each result's title with the first 2,000 characters of its page, and every summary, are logged to SQLite.
 
 ## How it works
 
@@ -30,7 +30,7 @@ flowchart TB
 3. **Fetch.** Each result page is downloaded and cut to its first 3,000 characters.
 4. **Similarity.** `SimpleRetriever` embeds the fetched pages with `all-MiniLM-L6-v2` and finds the 3 most similar to the query by cosine similarity. Those 3 pages are appended to the findings, so the prompt sees them twice; nothing is dropped or re-ordered.
 5. **Summarize.** `SummaryAgent` sends titles, snippets and the first 400 characters of each finding to GPT-4o-mini with a fixed three-part brief (insights, trends, next steps).
-6. **Log.** Raw pages and summaries go to `research_memory.db`, and the last 5 entries are printed.
+6. **Log.** Each result's title with the first 2,000 characters of its page, and the summary, go to `research_memory.db`, and the last 5 entries are printed.
 
 The steps run in a fixed order; "agent" is the name of the classes, not a model choosing tools.
 
