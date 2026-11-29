@@ -49,10 +49,10 @@ The steps run in a fixed order; "agent" is the name of the classes, not a model 
 1. Install the packages:
 
    ```bash
-   pip install openai requests sentence-transformers scikit-learn numpy urllib3 notebook
+   pip install -r requirements.txt notebook
    ```
 
-   `sqlite3` ships with Python. The `sqlite3-binary` line in `requirements.txt` is not a package on PyPI, so install from the command above rather than `pip install -r requirements.txt`.
+   `sqlite3` ships with Python, so it needs no separate install.
 
 2. Set your keys as environment variables, `OPENAI_API_KEY` and `SERPAPI_KEY`. The first notebook cell sets placeholder values; replace them or delete that cell.
 3. Open `InsightRover Code.ipynb`, run all cells and type a question at the prompt.
